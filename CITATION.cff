@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. / Si usa este software, cítelo así."
+title: "Bayesian Youden threshold: prevalence-sensitive decision threshold for multilayer perceptrons (Python and R Shiny apps)"
+type: software
+authors:
+  - family-names: Flores-Riera
+    given-names: Jesús Enrique
+    orcid: "https://orcid.org/0000-0002-8167-4212"
+    affiliation: Universidad Nacional de Colombia
+repository-code: "https://github.com/jf-floresriera/Umbral_desicion_app"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-16"
+keywords:
+  - Bayesian Youden index
+  - decision threshold
+  - class imbalance
+  - multilayer perceptron
+  - root-finding methods
+  - remote sensing
+  - Verticillium wilt
