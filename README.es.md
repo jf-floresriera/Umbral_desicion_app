@@ -138,6 +138,7 @@ Con `"auto"`, si no hay GPU se usa la CPU sin error.
 | `src/umbral/sinteticos.py` | Datos sintéticos con la estructura del experimento |
 | `app/app.py` | App Shiny para Python |
 | `app_r/app.R` | App R Shiny en un solo archivo (bslib, plotly y torch para R) |
+| `figures/make_figures.py` | Reproduce las figuras 1 a 6 del artículo en inglés y en español (`figures/en`, `figures/es`) |
 | `tools/generar_animaciones.py` | Regenera los GIF de este README (inglés en `assets/`, español en `assets/es/`) |
 
 ##  La app
@@ -153,10 +154,18 @@ Las dos apps (Python y R) son **bilingües**: el idioma se elige en la barra sup
 | **3 · Datos y red** | Entrena la red con datos sintéticos o con tu CSV local; CV estratificada vs. agrupada |
 | **4 · Cambio de prevalencia** | c*(P) para varios valores de κ |
 
-##  Datos
+##  Disponibilidad de datos
 
+El código, la documentación y las figuras están disponibles aquí y archivados en Zenodo.
 Los datos de campo **no se publican**: `data/` y todos los `.csv` están excluidos por
-`.gitignore`. El CSV se carga solo en la app que corre en tu computador. Ver `data/README.md`.
+`.gitignore`. Se pueden pedir a los autores **bajo solicitud razonable**.
+El CSV se carga solo en la app que corre en tu computador. Ver `data/README.md`.
+La matriz de confusión del artículo (tabla 2) basta para reproducir todas sus figuras y tablas.
+
+##  Cómo citar
+
+Use el botón *Cite this repository* de GitHub (archivo `CITATION.cff`) o el DOI de Zenodo.
+Licencia: [MIT](LICENSE).
 
 ##  Autor
 
