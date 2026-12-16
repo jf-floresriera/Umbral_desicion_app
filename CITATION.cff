@@ -16,6 +16,7 @@ authors:
     given-names: Iván
     orcid: "https://orcid.org/0000-0002-9954-6921"
     affiliation: Universidad Nacional de Colombia
+doi: "10.5281/zenodo.25304321"
 repository-code: "https://github.com/jf-floresriera/Umbral_desicion_app"
 license: MIT
 version: "1.0.0"
