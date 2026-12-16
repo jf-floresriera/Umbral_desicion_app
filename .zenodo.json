@@ -7,11 +7,32 @@
       "name": "Flores-Riera, Jesús Enrique",
       "orcid": "0000-0002-8167-4212",
       "affiliation": "Universidad Nacional de Colombia"
+    },
+    {
+      "name": "Darghan, Aquiles",
+      "affiliation": "Universidad Nacional de Colombia"
+    },
+    {
+      "name": "Darghan, Kevin"
+    },
+    {
+      "name": "Lizarazo, Iván",
+      "orcid": "0000-0002-9954-6921",
+      "affiliation": "Universidad Nacional de Colombia"
     }
   ],
   "license": "MIT",
   "access_right": "open",
   "language": "eng",
-  "keywords": ["Bayesian Youden index", "decision threshold", "class imbalance", "multilayer perceptron", "root-finding methods", "remote sensing", "Verticillium wilt", "Shiny"],
+  "keywords": [
+    "Bayesian Youden index",
+    "decision threshold",
+    "class imbalance",
+    "multilayer perceptron",
+    "root-finding methods",
+    "remote sensing",
+    "Verticillium wilt",
+    "Shiny"
+  ],
   "version": "1.0.0"
 }
