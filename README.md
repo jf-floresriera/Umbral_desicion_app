@@ -9,6 +9,7 @@
 <p><b>🌐 English · <a href="README.es.md">Español</a></b></p>
 
 <p>
+<a href="https://doi.org/10.5281/zenodo.25304321"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25304321.svg" alt="DOI"/></a>
 <img src="https://img.shields.io/badge/Python-3.10%2B-2a78d6?style=for-the-badge&logo=python&logoColor=white"/>
 <img src="https://img.shields.io/badge/PyTorch-CPU-eb6834?style=for-the-badge&logo=pytorch&logoColor=white"/>
 <img src="https://img.shields.io/badge/R-Shiny-1baf7a?style=for-the-badge&logo=r&logoColor=white"/>
@@ -167,7 +168,7 @@ figures and tables.
 
 ##  How to cite
 
-Use the *Cite this repository* button on GitHub (file `CITATION.cff`) or the Zenodo DOI.
+Use the *Cite this repository* button on GitHub (file `CITATION.cff`) or the Zenodo DOI: [10.5281/zenodo.25304321](https://doi.org/10.5281/zenodo.25304321).
 License: [MIT](LICENSE).
 
 ##  Author

@@ -9,6 +9,7 @@
 <p><b>🌐 <a href="README.md">English</a> · Español</b></p>
 
 <p>
+<a href="https://doi.org/10.5281/zenodo.25304321"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25304321.svg" alt="DOI"/></a>
 <img src="https://img.shields.io/badge/Python-3.10%2B-2a78d6?style=for-the-badge&logo=python&logoColor=white"/>
 <img src="https://img.shields.io/badge/PyTorch-CPU-eb6834?style=for-the-badge&logo=pytorch&logoColor=white"/>
 <img src="https://img.shields.io/badge/R-Shiny-1baf7a?style=for-the-badge&logo=r&logoColor=white"/>
@@ -164,7 +165,7 @@ La matriz de confusión del artículo (tabla 2) basta para reproducir todas sus 
 
 ##  Cómo citar
 
-Use el botón *Cite this repository* de GitHub (archivo `CITATION.cff`) o el DOI de Zenodo.
+Use el botón *Cite this repository* de GitHub (archivo `CITATION.cff`) o el DOI de Zenodo: [10.5281/zenodo.25304321](https://doi.org/10.5281/zenodo.25304321).
 Licencia: [MIT](LICENSE).
 
 ##  Autor
