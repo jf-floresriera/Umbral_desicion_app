@@ -1,7 +1,8 @@
-"""Perceptrón multicapa 5-10-5-1 en PyTorch con los hiperparámetros de la sección 4.3.
+"""5-10-5-1 multilayer perceptron in PyTorch with the hyperparameters of Section 4.3.
 
-Interfaz tipo scikit-learn (fit / predict_proba) para usarlo en `validacion.predicciones_cv`.
-La estandarización se ajusta solo con los datos de entrenamiento de cada partición.
+Perceptrón multicapa 5-10-5-1 en PyTorch (sección 4.3).
+scikit-learn-style interface (fit / predict_proba) for use in `validacion.predicciones_cv`.
+Standardization is fitted only with the training data of each fold.
 """
 from __future__ import annotations
 
@@ -11,7 +12,7 @@ try:
     import torch
     from torch import nn
 except ImportError as e:  # pragma: no cover
-    raise ImportError("Instala PyTorch: pip install torch") from e
+    raise ImportError("Install PyTorch / Instala PyTorch: pip install torch") from e
 
 
 class _MLP(nn.Module):
@@ -26,7 +27,7 @@ class _MLP(nn.Module):
                 nn.init.zeros_(m.bias)
 
     def forward(self, x):
-        return self.capas(x).squeeze(-1)           # preactivación eta
+        return self.capas(x).squeeze(-1)           # preactivation eta
 
 
 class RedTorch:
@@ -40,11 +41,12 @@ class RedTorch:
         self.historial = []
 
     def _device(self):
-        """'cpu' (por defecto), 'cuda' o 'auto' (GPU NVIDIA si está disponible)."""
+        """'cpu' (default), 'cuda', or 'auto' (NVIDIA GPU if available)."""
         if self.dispositivo == "auto":
             return torch.device("cuda" if torch.cuda.is_available() else "cpu")
         if self.dispositivo == "cuda" and not torch.cuda.is_available():
-            raise RuntimeError("Se pidió 'cuda' pero no hay GPU NVIDIA disponible; usa 'cpu' o 'auto'.")
+            raise RuntimeError("'cuda' was requested but no NVIDIA GPU is available; use 'cpu' or 'auto' "
+                               "(se pidió 'cuda' pero no hay GPU NVIDIA disponible).")
         return torch.device(self.dispositivo)
 
     def fit(self, X, y):
@@ -58,7 +60,7 @@ class RedTorch:
         self.red_ = _MLP(X.shape[1], self.h1, self.h2).to(self.device_)
         pesos = [p for nombre, p in self.red_.named_parameters() if "weight" in nombre]
         sesgos = [p for nombre, p in self.red_.named_parameters() if "bias" in nombre]
-        # penalización (lam / 2n) ||W||^2  ->  weight_decay = lam / n (solo pesos), ec. (4.6)
+        # penalty (lam / 2n) ||W||^2  ->  weight_decay = lam / n (weights only), eq. (4.6)
         opt = torch.optim.SGD([{"params": pesos, "weight_decay": self.lam / n},
                                {"params": sesgos, "weight_decay": 0.0}],
                               lr=self.lr, momentum=self.momento, nesterov=True)

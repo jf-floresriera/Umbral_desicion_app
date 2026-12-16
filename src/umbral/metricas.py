@@ -1,4 +1,8 @@
-"""Métricas clásicas y bayesianas de una matriz de confusión (sección 2 del artículo)."""
+"""Classical and Bayesian metrics of a confusion matrix (Section 2 of the article).
+
+Métricas clásicas y bayesianas de una matriz de confusión (sección 2 del artículo).
+VP/FN/FP/VN = TP/FN/FP/TN and VPP/VPN = PPV/NPV.
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass, asdict
@@ -26,7 +30,7 @@ class Metricas:
 
 
 def desde_tasas(Se: float, Sp: float, P: float) -> Metricas:
-    """Métricas a partir de Se, Sp y la prevalencia P (ecuaciones 2.1 a 2.6)."""
+    """Metrics from Se, Sp, and the prevalence P (equations 2.1 to 2.6)."""
     vp, fn = P * Se, P * (1 - Se)
     fp, vn = (1 - P) * (1 - Sp), (1 - P) * Sp
     Q = vp + fp
@@ -42,7 +46,7 @@ def desde_tasas(Se: float, Sp: float, P: float) -> Metricas:
 
 
 def desde_conteos(VP: float, FN: float, FP: float, VN: float, P: float | None = None) -> Metricas:
-    """Métricas a partir de los conteos; si no se da P, se usa la prevalencia empírica."""
+    """Metrics from the counts; if P is not given, the empirical prevalence is used."""
     n1, n0 = VP + FN, FP + VN
     if P is None:
         P = n1 / (n1 + n0)
@@ -50,7 +54,7 @@ def desde_conteos(VP: float, FN: float, FP: float, VN: float, P: float | None = 
 
 
 def prevalencias_equilibrio(Se: float, Sp: float) -> dict:
-    """Proposición 3: prevalencias en que B_J = C_J, maximizador de B_J y su máximo (Yule)."""
+    """Proposition 3: prevalences at which B_J = C_J, maximizer of B_J, and its maximum (Yule)."""
     cj = Se + Sp - 1
     u, v = Sp * (1 - Sp), Se * (1 - Se)
     a, b = math.sqrt(Se * Sp), math.sqrt((1 - Se) * (1 - Sp))

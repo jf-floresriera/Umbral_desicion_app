@@ -1,4 +1,26 @@
-# Carpeta de datos (local)
+# Data folder (local) · Carpeta de datos (local)
+
+**English** · [Español](#español)
+
+The field data are **not published** in this repository: everything placed here,
+except this file, is excluded by `.gitignore`.
+
+Put your file (for example `healthy_diseased.csv`) in this folder or load it
+from tab 3 of the app. The CSV must have, per row (site–campaign observation):
+
+| Suggested column | Content |
+| --- | --- |
+| clase | original severity 0–5 or the binary class |
+| ubicacion | location identifier (for grouped cross-validation) |
+| campana or dds | campaign or days after planting |
+| NDVI, EVI, NDRE, GLI, altura | the five predictors (`altura` = plant height) |
+
+In the app you choose which value of the class counts as positive (diseased); this way
+the coding can be checked without modifying the file.
+
+---
+
+## Español
 
 Los datos de campo **no se publican** en este repositorio: todo lo que se ponga aquí,
 salvo este archivo, está excluido por `.gitignore`.

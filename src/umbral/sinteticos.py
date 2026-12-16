@@ -1,9 +1,10 @@
-"""Datos sintéticos con la estructura del experimento de campo.
+"""Synthetic data with the structure of the field experiment.
 
-Ubicaciones en un lote con coordenadas, observadas en varias campañas; cinco
-predictores (NDVI, EVI, NDRE, GLI, altura) que dependen de un estado latente de
-enfermedad con correlación espacial y avance temporal. Sirven para probar la app
-sin usar los datos de campo, que no son públicos.
+Datos sintéticos con la estructura del experimento de campo.
+Locations in a field with coordinates, observed in several campaigns; five predictors
+(NDVI, EVI, NDRE, GLI, height = "altura") that depend on a latent disease state with
+spatial correlation and temporal progression. They allow testing the app without the
+field data, which are not public.
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ def generar(n_ubicaciones=103, campanas=(99, 113, 127, 141), prevalencia=0.13,
             separacion=1.2, alcance=15.0, lado=130.0, prob_obs=0.5, semilla=20260212):
     rng = np.random.default_rng(semilla)
     xy = rng.uniform(0, lado, size=(n_ubicaciones, 2))
-    # campo latente con correlación espacial exponencial
+    # latent field with exponential spatial correlation
     d = np.linalg.norm(xy[:, None, :] - xy[None, :, :], axis=-1)
     L = np.linalg.cholesky(np.exp(-d / alcance) + 1e-8 * np.eye(n_ubicaciones))
     campo = L @ rng.standard_normal(n_ubicaciones)

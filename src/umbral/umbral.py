@@ -1,8 +1,10 @@
-"""Umbral propuesto c* = argmax_c min{C_J(c), B_J(c; P)} (sección 3).
+"""Proposed threshold c* = argmax_c min{C_J(c), B_J(c; P)} (Section 3).
 
-Dos caminos:
-* `desde_matriz`: solo con la matriz de confusión en c0 = 0,5 (modelo logit-binormal).
-* `desde_puntajes`: con los puntajes fuera de muestra (observación 2: cuantil 1 - P).
+Umbral propuesto c* (sección 3). Two routes / dos caminos:
+* `desde_matriz`: only the confusion matrix at c0 = 0.5 (logit-binormal model).
+* `desde_puntajes`: the out-of-sample scores (Remark 2: 1 - P quantile).
+
+Row labels of the returned tables are kept in Spanish (the apps translate them for display).
 """
 from __future__ import annotations
 
@@ -50,7 +52,7 @@ def curvas_modelo(mod: ModeloBinormal, P, n=2001):
 
 
 def desde_puntajes(y, p, P=None):
-    """Umbral empírico: cuantil 1 - P de las salidas (observación 2) y curvas empíricas."""
+    """Empirical threshold: 1 - P quantile of the outputs (Remark 2), and empirical curves."""
     y, p = np.asarray(y).astype(int), np.asarray(p, dtype=float)
     if P is None:
         P = y.mean()

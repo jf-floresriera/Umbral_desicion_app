@@ -1,4 +1,4 @@
-# Datos de campo: NO se publican (artículo en preparación)
+# Field data: NOT published (article in preparation) / Datos de campo: NO se publican
 data/*
 !data/README.md
 *.csv
@@ -13,7 +13,7 @@ __pycache__/
 venv/
 *.egg-info/
 
-# Resultados locales
+# Local results / Resultados locales
 resultados/
 *.pt
 .ipynb_checkpoints/

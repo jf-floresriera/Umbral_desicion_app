@@ -1,4 +1,7 @@
-"""Predicciones fuera de muestra con validación cruzada estratificada o agrupada."""
+"""Out-of-sample predictions with stratified or grouped cross-validation.
+
+Predicciones fuera de muestra con validación cruzada estratificada o agrupada.
+"""
 from __future__ import annotations
 
 import numpy as np
@@ -6,8 +9,8 @@ from sklearn.model_selection import StratifiedKFold, StratifiedGroupKFold
 
 
 def predicciones_cv(fabrica_modelo, X, y, grupos=None, k=5, semilla=20260212):
-    """Devuelve p fuera de muestra. Si `grupos` no es None, ninguna ubicación aparece
-    a la vez en entrenamiento y en prueba (StratifiedGroupKFold)."""
+    """Return out-of-sample p. If `grupos` (groups) is not None, no location appears
+    in both the training and the test set (StratifiedGroupKFold)."""
     X, y = np.asarray(X, dtype=float), np.asarray(y).astype(int)
     if grupos is None:
         cv = StratifiedKFold(n_splits=k, shuffle=True, random_state=semilla)
