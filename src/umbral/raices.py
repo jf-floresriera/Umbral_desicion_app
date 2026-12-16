@@ -1,7 +1,8 @@
-"""Cinco métodos para la ecuación escalar g(c) = 0 (sección 3.4).
+"""Five methods for the scalar equation g(c) = 0 (Section 3.4).
 
-Cada función devuelve un dict con la raíz, el historial de puntos evaluados y el
-número de evaluaciones de g y de g'.
+Cinco métodos para la ecuación escalar g(c) = 0 (sección 3.4).
+Each function returns a dict with the root, the history of evaluated points, and the
+number of evaluations of g and g'.
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ def biseccion(g, a, b, tol=1e-14, max_iter=200):
     cg = _Contador(g)
     ga, gb = cg(a), cg(b)
     if ga * gb > 0:
-        raise ValueError("g(a) y g(b) deben tener signos opuestos.")
+        raise ValueError("g(a) and g(b) must have opposite signs / g(a) y g(b) deben tener signos opuestos.")
     c = (a + b) / 2
     for _ in range(max_iter):
         c = (a + b) / 2
@@ -81,14 +82,14 @@ def brent(g, a, b, tol=1e-14):
 
 
 def itp(g, a, b, tol=1e-14, k1=None, k2=2.0, n0=1, max_iter=500):
-    """Interpolación, truncamiento y proyección (Oliveira & Takahashi, 2020)."""
+    """Interpolate–truncate–project (Oliveira & Takahashi, 2020)."""
     cg = _Contador(g)
     if k1 is None:
         k1 = 0.2 / (b - a)
     ya, yb = cg(a), cg(b)
     if ya * yb > 0:
-        raise ValueError("g(a) y g(b) deben tener signos opuestos.")
-    signo = 1.0 if yb > ya else -1.0       # trabajar con función creciente
+        raise ValueError("g(a) and g(b) must have opposite signs / g(a) y g(b) deben tener signos opuestos.")
+    signo = 1.0 if yb > ya else -1.0       # work with an increasing function
     ya, yb = signo * ya, signo * yb
     n_half = math.ceil(math.log2((b - a) / (2 * tol)))
     n_max = n_half + n0
@@ -113,7 +114,7 @@ def itp(g, a, b, tol=1e-14, k1=None, k2=2.0, n0=1, max_iter=500):
 
 
 def comparar(g, dg, raiz_ref, a=0.01, b=0.99, x0=0.5, x1=0.45, tol=1e-14, repeticiones=50):
-    """Tabla 3: evaluaciones, evaluaciones hasta 1e-12 y tiempo medio por método."""
+    """Table 3: evaluations, evaluations to 1e-12, and mean time per method."""
     corridas = {
         "Bisección": lambda: biseccion(g, a, b, tol),
         "Newton–Raphson": lambda: newton(g, dg, x0, tol),

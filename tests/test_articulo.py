@@ -1,4 +1,7 @@
-"""Verifica que el paquete reproduce los números del artículo (P = 27/212)."""
+"""Check that the package reproduces the numbers of the article (P = 27/212).
+
+Verifica que el paquete reproduce los números del artículo.
+"""
 import math
 import sys
 from pathlib import Path
@@ -65,7 +68,7 @@ def test_metodos_numericos():
 def test_mcc_cota():
     r = umbral.desde_matriz(VP, FN, FP, VN)
     t = r["tabla"]["c* (propuesto)"]
-    assert abs(t["MCC"] - t["F"]) < 1e-9          # en c*, F = MCC
+    assert abs(t["MCC"] - t["F"]) < 1e-9          # at c*, F = MCC
 
 
 def test_sinteticos_y_cv_agrupada():
